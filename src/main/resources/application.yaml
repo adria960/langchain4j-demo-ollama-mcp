@@ -1,0 +1,36 @@
+
+spring:
+  application:
+    name: langchain4j-demo
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai_jacatech?createDatabaseIfNotExist=true
+    username: root
+    password: root
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+    defer-datasource-initialization: true
+
+server.port: 9292
+
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: llama3.1
+      temperature: 0.2
+      timeout: PT3M
+      log-requests: true
+      log-responses: true
+    embedding-model:
+      base-url: http://localhost:11434
+      model-name: nomic-embed-text
+
+
